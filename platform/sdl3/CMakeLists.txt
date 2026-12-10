@@ -23,6 +23,7 @@ endif()
 
 add_library(atom_platform
     src/Sdl3Platform.cpp
+    src/Sdl3Renderer.cpp
 )
 add_library(atom::platform ALIAS atom_platform)
 
