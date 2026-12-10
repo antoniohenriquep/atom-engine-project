@@ -1,4 +1,7 @@
+# atom_core: the engine itself. Pure C++20, no platform code, so it can be
+# unit tested without a window.
 add_library(atom_core
+    src/core/GameLoop.cpp
     src/core/Version.cpp
 )
 add_library(atom::core ALIAS atom_core)

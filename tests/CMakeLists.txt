@@ -11,6 +11,7 @@ FetchContent_MakeAvailable(doctest)
 
 add_executable(atom_tests
     main.cpp
+    core/GameLoopTests.cpp
     core/VersionTests.cpp
     input/InputTests.cpp
     math/VectorTests.cpp
