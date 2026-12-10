@@ -4,7 +4,7 @@ Engine 2D open source escrita em **C++20** com **SDL3**, feita para jogos de **p
 
 É um projeto de estudo: o objetivo é aprender como uma engine funciona por dentro, mantendo o código simples, legível e aberto para quem quiser acompanhar ou contribuir.
 
-> **Status:** em fase inicial. Ainda não há código; a estrutura está sendo planejada.
+> **Status:** em fase inicial. O esqueleto do build e o CI já existem; as funcionalidades estão chegando.
 
 ## Objetivos
 
@@ -40,7 +40,31 @@ Assim, outros backends (por exemplo, consoles cujo SDK é protegido por NDA) pod
 
 ## Como compilar
 
-Instruções serão adicionadas quando o primeiro código entrar no repositório.
+Requisitos: CMake 3.24 ou mais novo e um compilador com C++20 (GCC 11+, Clang 14+, MSVC 2022 ou Xcode 15+). A SDL3 e o doctest são baixados automaticamente pelo CMake.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel
+ctest --test-dir build --build-config Release --output-on-failure
+```
+
+No Linux, a SDL3 precisa dos cabeçalhos de X11/Wayland e áudio. No Ubuntu:
+
+```sh
+sudo apt-get install libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \
+  libxss-dev libxtst-dev libwayland-dev libxkbcommon-dev wayland-protocols \
+  libegl1-mesa-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libdbus-1-dev
+```
+
+### Opções do CMake
+
+| Opção | Padrão | O que faz |
+|-------|--------|-----------|
+| `ATOM_PLATFORM` | `SDL3` | Backend de plataforma: `SDL3` ou `EXTERNAL` |
+| `ATOM_PLATFORM_DIR` | vazio | Pasta do backend externo (quando `ATOM_PLATFORM=EXTERNAL`) |
+| `ATOM_USE_SYSTEM_SDL3` | `OFF` | Usa a SDL3 instalada no sistema em vez de baixá-la |
+| `ATOM_BUILD_TESTS` | `ON` | Compila os testes unitários |
+| `ATOM_WARNINGS_AS_ERRORS` | `OFF` | Trata avisos do compilador como erro (ligado no CI) |
 
 ## Contribuindo
 

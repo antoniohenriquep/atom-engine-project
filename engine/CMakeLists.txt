@@ -1,0 +1,15 @@
+add_library(atom_core
+    src/core/Version.cpp
+)
+add_library(atom::core ALIAS atom_core)
+
+target_include_directories(atom_core PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+)
+target_compile_features(atom_core PUBLIC cxx_std_20)
+target_compile_definitions(atom_core PRIVATE
+    ATOM_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+    ATOM_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+    ATOM_VERSION_PATCH=${PROJECT_VERSION_PATCH}
+)
+atom_set_warnings(atom_core)
