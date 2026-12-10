@@ -15,6 +15,7 @@ add_executable(atom_tests
     core/VersionTests.cpp
     input/InputTests.cpp
     math/VectorTests.cpp
+    platform/ResolutionTests.cpp
 )
 target_link_libraries(atom_tests PRIVATE atom::core doctest::doctest)
 # doctest forward-declares std::basic_ostream by default, which recent MSVC
