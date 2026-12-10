@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(doctest)
 add_executable(atom_tests
     main.cpp
     core/VersionTests.cpp
+    input/InputTests.cpp
     math/VectorTests.cpp
 )
 target_link_libraries(atom_tests PRIVATE atom::core doctest::doctest)
