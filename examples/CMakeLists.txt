@@ -1,0 +1,3 @@
+add_executable(atom_example_move_square move_square/main.cpp)
+target_link_libraries(atom_example_move_square PRIVATE atom::engine)
+atom_set_warnings(atom_example_move_square)

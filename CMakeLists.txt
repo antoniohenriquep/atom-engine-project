@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+option(ATOM_BUILD_EXAMPLES "Build the example programs" ON)
 option(ATOM_BUILD_TESTS "Build the unit tests" ON)
 option(ATOM_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
@@ -37,6 +38,10 @@ endif()
 
 if(NOT TARGET atom_platform)
     message(FATAL_ERROR "The platform backend must define the target `atom_platform`")
+endif()
+
+if(ATOM_BUILD_EXAMPLES)
+    add_subdirectory(examples)
 endif()
 
 if(ATOM_BUILD_TESTS)
