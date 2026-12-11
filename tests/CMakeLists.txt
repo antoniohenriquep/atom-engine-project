@@ -14,6 +14,7 @@ add_executable(atom_tests
     core/GameLoopTests.cpp
     core/VersionTests.cpp
     graphics/SpriteSheetTests.cpp
+    graphics/SpriteTests.cpp
     input/InputTests.cpp
     math/VectorTests.cpp
     platform/ResolutionTests.cpp

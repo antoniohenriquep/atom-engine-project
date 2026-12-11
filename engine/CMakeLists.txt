@@ -3,6 +3,7 @@
 add_library(atom_core
     src/core/GameLoop.cpp
     src/core/Version.cpp
+    src/graphics/Sprite.cpp
     src/graphics/SpriteSheet.cpp
 )
 add_library(atom::core ALIAS atom_core)
