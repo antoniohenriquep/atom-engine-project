@@ -4,7 +4,8 @@ include(FetchContent)
 option(ATOM_USE_SYSTEM_SDL3 "Use an installed SDL3 instead of downloading it" OFF)
 
 if(ATOM_USE_SYSTEM_SDL3)
-    find_package(SDL3 REQUIRED CONFIG)
+    # 3.4 is the first version that can load PNG images without SDL_image.
+    find_package(SDL3 3.4 REQUIRED CONFIG)
 else()
     set(SDL_SHARED OFF CACHE BOOL "" FORCE)
     set(SDL_STATIC ON CACHE BOOL "" FORCE)

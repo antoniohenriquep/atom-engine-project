@@ -28,7 +28,7 @@ int run(Game& game, const PlatformConfig& config) {
         renderer.present();
     });
 
-    game.start();
+    game.start(renderer);
 
     double previous = platform->now();
     while (!game.quitRequested() && platform->pollEvents(input)) {

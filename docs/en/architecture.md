@@ -96,12 +96,14 @@ The core has six small modules, each with one responsibility and none depending 
 | --- | --- | --- |
 | `core` | `GameLoop` | advances the simulation in fixed steps and calls rendering once per frame |
 | `math` | `Vec2`, `Rect`, `Color` | 2D vectors, axis-aligned rectangles (x, y at the top-left corner, y grows downwards) |
-| `graphics` | `Renderer`, `TextureHandle`, `Sprite`, `Camera2D` | describes what to draw; the backend does it |
+| `graphics` | `Renderer`, `TextureHandle`, `Sprite`, `SpriteSheet`, `Camera2D` | describes what to draw; the backend does it |
 | `input` | `Input`, `Key` | keyboard state with `isDown`, `wasPressed`, `wasReleased` and `axis(left, right)` |
 | `world` | `Tilemap` | tile grid loaded from text (`.` empty, `1` to `9` tiles, letters as markers, e.g. `P` for the player spawn) |
 | `physics` | `intersects`, `moveAndCollide` | AABB collision between rectangles and against the tilemap, resolving X then Y so bodies slide along walls and floors |
 
-Left out of this first version: audio, sprite animation, entities (ECS), UI, PNG loading (BMP only, which SDL reads with no extra dependency) and gamepads. Each comes later as its own step.
+Images are loaded as PNG with `SDL_LoadPNG`, built into SDL since 3.4, so no extra library is needed. (The first version of this plan said BMP only; step 4.2 changed that.)
+
+Left out of this first version: audio, sprite animation, entities (ECS), UI and gamepads. Each comes later as its own step.
 
 ## Frame flow
 
