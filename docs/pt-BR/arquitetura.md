@@ -96,12 +96,14 @@ O núcleo tem seis módulos pequenos, cada um com uma responsabilidade e nenhum 
 | --- | --- | --- |
 | `core` | `GameLoop` | avança a simulação em passos fixos e chama a renderização uma vez por frame |
 | `math` | `Vec2`, `Rect`, `Color` | vetores 2D, retângulos alinhados aos eixos (x, y no canto superior esquerdo, y cresce para baixo) |
-| `graphics` | `Renderer`, `TextureHandle`, `Sprite`, `Camera2D` | descreve o que desenhar; o backend executa |
+| `graphics` | `Renderer`, `TextureHandle`, `Sprite`, `SpriteSheet`, `Camera2D` | descreve o que desenhar; o backend executa |
 | `input` | `Input`, `Key` | estado do teclado com `isDown`, `wasPressed`, `wasReleased` e `axis(esquerda, direita)` |
 | `world` | `Tilemap` | grade de tiles carregada de texto (`.` vazio, `1` a `9` tiles, letras como marcadores, ex. `P` para o spawn do jogador) |
 | `physics` | `intersects`, `moveAndCollide` | colisão AABB entre retângulos e contra o tilemap, resolvendo X e depois Y para o corpo deslizar em paredes e chão |
 
-Fica de fora desta primeira versão: áudio, animação de sprites, entidades (ECS), UI, carregamento de PNG (só BMP, que a SDL lê sem dependências extras) e controle. Cada um entra depois como passo próprio.
+As imagens são carregadas em PNG com `SDL_LoadPNG`, que faz parte da SDL desde a 3.4, sem nenhuma biblioteca extra. (A primeira versão deste plano dizia só BMP; o passo 4.2 mudou isso.)
+
+Fica de fora desta primeira versão: áudio, animação de sprites, entidades (ECS), UI e controle. Cada um entra depois como passo próprio.
 
 ## Fluxo de um frame
 
