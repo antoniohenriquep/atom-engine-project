@@ -13,7 +13,8 @@ public:
     virtual ~Game() = default;
 
     // Called once, after the window exists and before the first update.
-    virtual void start() {}
+    // Load textures and other assets here with the renderer.
+    virtual void start(Renderer& /*renderer*/) {}
 
     // Called at a fixed rate (60 times per second by default). Move things,
     // read input and run game logic here. `dt` is always the same value.

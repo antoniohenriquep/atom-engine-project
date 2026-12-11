@@ -20,7 +20,7 @@ class MoveSquare final : public atom::Game {
 public:
     explicit MoveSquare(atom::Resolution screen) : m_screen(screen) {}
 
-    void start() override {
+    void start(atom::Renderer& /*renderer*/) override {
         m_position = {(static_cast<float>(m_screen.width) - kSize) / 2.0f,
                       (static_cast<float>(m_screen.height) - kSize) / 2.0f};
         m_previous = m_position;
