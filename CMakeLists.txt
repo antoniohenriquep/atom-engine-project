@@ -19,6 +19,7 @@ set(ATOM_PLATFORM "SDL3" CACHE STRING "Platform backend: SDL3 or EXTERNAL")
 set_property(CACHE ATOM_PLATFORM PROPERTY STRINGS SDL3 EXTERNAL)
 set(ATOM_PLATFORM_DIR "" CACHE PATH "External platform backend (used when ATOM_PLATFORM=EXTERNAL)")
 
+include(cmake/AtomAssets.cmake)
 include(cmake/AtomWarnings.cmake)
 
 # Engine core: pure C++, no platform dependencies.

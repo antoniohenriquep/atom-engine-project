@@ -1,3 +1,4 @@
 add_executable(atom_example_move_square move_square/main.cpp)
 target_link_libraries(atom_example_move_square PRIVATE atom::engine)
 atom_set_warnings(atom_example_move_square)
+atom_copy_assets(atom_example_move_square ${CMAKE_CURRENT_SOURCE_DIR}/move_square/assets)
